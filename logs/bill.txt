@@ -1,0 +1,11 @@
+ID: 1 - TotalBill: Rs. 1029
+ID: 2 - TotalBill: Rs. 2653
+ID: 3 - TotalBill: Rs. 2072
+ID: 4 - TotalBill: Rs. 476
+ID: 5 - TotalBill: Rs. 952
+ID: 6 - TotalBill: Rs. 1470
+ID: 7 - TotalBill: Rs. 490
+ID: 8 - TotalBill: Rs. 3920
+ID: 9 - TotalBill: Rs. 2450
+ID: 10 - TotalBill: Rs. 16660
+ID: 11 - TotalBill: Rs. 12740

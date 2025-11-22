@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Amul Milk Dairy</title>
+    </head>
+<body>
+    <h1>Amul Milk Dairy</h1>
+    <h2>Todays Milk Rate is 70rs/ltr</h2>
+    
+    <form action="/add" method="POST">
+        Day 1: <input type="number" step="any" name="day1" placeholder="Litres" required><br>
+        Day 2: <input type="number" step="any" name="day2" placeholder="Litres" required><br>
+        Day 3: <input type="number" step="any" name="day3" placeholder="Litres" required><br>
+        Day 4: <input type="number" step="any" name="day4" placeholder="Litres" required><br>
+        Day 5: <input type="number" step="any" name="day5" placeholder="Litres" required><br>
+        Day 6: <input type="number" step="any" name="day6" placeholder="Litres" required><br>
+        Day 7: <input type="number" step="any" name="day7" placeholder="Litres" required><br>
+        <br>
+        <button type="submit" style="background-color:aqua">Save</button>
+    </form>
+
+    <br><hr><hr><br>
+
+    <h2> Search by Record ID</h2>
+    <form action="/record" method="GET">
+       <label for="record_id">Enter Record ID:</label>
+       <input type="number" id="record_id" name="id" placeholder="e.g., 5" required>
+       <button type="submit">View Record</button>
+    </form>
+
+    <script>
+        document.querySelector('form[action="/record"]').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const input = document.getElementById('record_id');
+            const id = input.value;
+
+            window.location.href = '/record/' + id;
+        });
+    </script>
+
+    <!-- Display All Records Feature START -->
+    <h2>All Milk Collection Records</h2>
+    <table id="recordsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Day 1</th>
+                <th>Day 2</th>
+                <th>Day 3</th>
+                <th>Day 4</th>
+                <th>Day 5</th>
+                <th>Day 6</th>
+                <th>Day 7</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Records will be inserted here by JS -->
+        </tbody>
+    </table>
+    <script>
+        async function loadRecords() {
+            try {
+                const res = await fetch('/users'); // Adjust if your route is different
+                if (!res.ok) throw new Error('Failed to fetch records');
+                const records = await res.json();
+                const tbody = document.querySelector('#recordsTable tbody');
+                tbody.innerHTML = '';
+                records.forEach(r => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.id}</td>
+                        <td>${r.day1}</td>
+                        <td>${r.day2}</td>
+                        <td>${r.day3}</td>
+                        <td>${r.day4}</td>
+                        <td>${r.day5}</td>
+                        <td>${r.day6}</td>
+                        <td>${r.day7}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                // Optional error handling
+            }
+        }
+        window.onload = function () {
+            loadRecords();
+        };
+    </script>
+    <!-- Display All Records Feature END -->
+
+    <br><hr><hr><br>
+
+    <a href='/download' ><button style="background-color:aqua">Download Bill</button></a>
+</body>
+</html>
